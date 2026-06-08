@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Poder del Martillo — Campaña LinkedIn</title>
+<meta property="og:title" content="El Poder del Martillo — Campaña LinkedIn">
+<meta property="og:description" content="Generador de contenido sobre liderazgo ético e integridad para LinkedIn">
+<meta property="og:type" content="website">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --negro: #0a0a0a;
+    --blanco: #f5f0e8;
+    --rojo: #c0392b;
+    --oro: #c9a84c;
+    --gris: #2a2a2a;
+    --gris2: #444;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--negro);
+    color: var(--blanco);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 60px 24px 40px;
+    position: relative;
+  }
+
+  .hammer-icon {
+    font-size: 52px;
+    display: block;
+    margin-bottom: 16px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 7vw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+
+  header h1 span {
+    color: var(--rojo);
+  }
+
+  header p {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #888;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .line-oro {
+    width: 60px;
+    height: 2px;
+    background: var(--oro);
+    margin: 20px auto 0;
+  }
+
+  /* SEMANAS */
+  .semanas-label {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--oro);
+    margin: 40px 0 16px;
+  }
+
+  .semanas {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 0 16px;
+  }
+
+  .semana-btn {
+    background: var(--gris);
+    border: 1px solid #333;
+    color: #aaa;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .semana-btn:hover, .semana-btn.active {
+    background: var(--rojo);
+    border-color: var(--rojo);
+    color: white;
+  }
+
+  /* POST CARD */
+  .post-container {
+    max-width: 680px;
+    margin: 32px auto;
+    padding: 0 16px;
+  }
+
+  .post-card {
+    background: var(--gris);
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .post-header {
+    background: linear-gradient(135deg, var(--rojo), #8b1a10);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .post-week-badge {
+    background: rgba(0,0,0,0.3);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .post-meta h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.2;
+  }
+
+  .post-meta span {
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .post-body {
+    padding: 28px 24px;
+  }
+
+  .post-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #ddd;
+    white-space: pre-line;
+    font-weight: 300;
+  }
+
+  .post-hashtags {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hashtag {
+    background: rgba(192, 57, 43, 0.15);
+    border: 1px solid rgba(192, 57, 43, 0.4);
+    color: var(--rojo);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* ACCIONES */
+  .acciones {
+    padding: 0 24px 24px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-copy {
+    flex: 1;
+    background: var(--oro);
+    color: var(--negro);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-copy:hover { background: #d4a93a; transform: translateY(-1px); }
+  .btn-copy:active { transform: translateY(0); }
+
+  .btn-linkedin {
+    flex: 1;
+    background: #0077b5;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-linkedin:hover { background: #006097; transform: translateY(-1px); }
+
+  .copied-msg {
+    display: none;
+    text-align: center;
+    color: var(--oro);
+    font-size: 13px;
+    padding: 8px;
+    animation: fadeIn 0.3s ease;
+  }
+
+  /* TIPS */
+  .tip-card {
+    max-width: 680px;
+    margin: 0 auto 20px;
+    padding: 0 16px;
+  }
+
+  .tip-inner {
+    background: rgba(201, 168, 76, 0.08);
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .tip-icon { font-size: 20px; flex-shrink: 0; }
+
+  .tip-inner p {
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.6;
+  }
+
+  .tip-inner strong { color: var(--oro); }
+
+  /* PROGRESO */
+  .progreso-container {
+    max-width: 680px;
+    margin: 0 auto 40px;
+    padding: 0 16px;
+  }
+
+  .progreso-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 8px;
+  }
+
+  .progreso-bar {
+    height: 4px;
+    background: #222;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progreso-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rojo), var(--oro));
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px 16px;
+    border-top: 1px solid #1a1a1a;
+    color: #444;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  footer span { color: var(--oro); }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="hammer-icon">🔨</span>
+  <h1>El Poder del<br><span>Martillo</span></h1>
+  <p>Campaña LinkedIn — Liderazgo Ético</p>
+  <div class="line-oro"></div>
+</header>
+
+<p class="semanas-label">Selecciona la semana</p>
+
+<div class="semanas" id="semanas"></div>
+
+<div class="post-container">
+  <div class="post-card" id="postCard">
+    <div class="post-header">
+      <div class="post-week-badge" id="weekNum">1</div>
+      <div class="post-meta">
+        <h3 id="postTitulo">Cargando...</h3>
+        <span id="postTema">Tema</span>
+      </div>
+    </div>
+    <div class="post-body">
+      <div class="post-text" id="postTexto"></div>
+      <div class="post-hashtags" id="postHashtags"></div>
+    </div>
+    <div class="acciones">
+      <button class="btn-copy" onclick="copiarPost()">📋 Copiar post</button>
+      <button class="btn-linkedin" onclick="abrirLinkedIn()">🔗 Publicar en LinkedIn</button>
+    </div>
+    <div class="copied-msg" id="copiedMsg">✅ ¡Post copiado! Listo para pegar en LinkedIn.</div>
+  </div>
+</div>
+
+<div class="tip-card">
+  <div class="tip-inner">
+    <span class="tip-icon">💡</span>
+    <p id="tipTexto"><strong>Tip de publicación:</strong> Cargando...</p>
+  </div>
+</div>
+
+<div class="progreso-container">
+  <div class="progreso-label">
+    <span>Progreso de campaña</span>
+    <span id="progresoNum">1 / 8 semanas</span>
+  </div>
+  <div class="progreso-bar">
+    <div class="progreso-fill" id="progresoFill" style="width: 12.5%"></div>
+  </div>
+</div>
+
+<footer>
+  Desarrollada por <span>Vibras Positivas HM</span> — Derechos de Autor Reservados
+</footer>
+
+<script>
+const posts = [
+  {
+    titulo: "El martillo sobre el vidrio",
+    tema: "Semana 1 · Intro de campaña",
+    texto: `Tengo un martillo.
+
+Podría romper cualquier cosa que se cruce en mi camino.
+
+Pero hay algo que aprendí en años de trabajo: el verdadero poder no es el que usas contra alguien. Es el que decides no usar.
+
+Esa capacidad de contenerse — de tener la ventaja y no explotarla — es la diferencia entre un líder y un matón con corbata.
+
+¿Cuántas veces has tenido la oportunidad de hacerle daño a alguien y decidiste no hacerlo?
+
+Eso dice todo sobre quién eres.`,
+    hashtags: ["#Liderazgo", "#Integridad", "#PoderDelMartillo", "#LiderazgoÉtico"],
+    tip: "Publica el lunes entre 7-9am. Los posts reflexivos generan más alcance al inicio de semana cuando la gente está motivada."
+  },
+  {
+    titulo: "El dinero no te da razón",
+    tema: "Semana 2 · Poder e influencia",
+    texto: `Tener dinero, contactos o posición no significa tener razón.
+
+Lo he visto muchas veces: personas que usan su influencia para silenciar, para aplastar, para "ganar" discusiones que nunca debieron ser peleas.
+
+Eso no es poder. Es miedo disfrazado de fuerza.
+
+El poder real se ve en cómo tratas a quien no puede hacerte nada.
+
+Al proveedor pequeño. Al empleado nuevo. Al cliente que reclama.
+
+Ahí, sin público, sin cámaras — ahí se revela el carácter.`,
+    hashtags: ["#Carácter", "#Liderazgo", "#Negocios", "#ÉticaEmpresarial"],
+    tip: "Termina con una pregunta para generar comentarios. Los posts con pregunta al final tienen 3x más interacción."
+  },
+  {
+    titulo: "Construir, no destruir",
+    tema: "Semana 3 · Uso de la ventaja",
+    texto: `Cada ventaja que tienes es una herramienta.
+
+Y como toda herramienta, la pregunta no es si puedes usarla — es para qué la usas.
+
+He conocido personas que con sus recursos podrían haber levantado comunidades enteras. Y en cambio las usaron para aplastarse mutuamente.
+
+Qué desperdicio tan enorme.
+
+Yo prefiero medir mi éxito diferente: ¿cuántas personas están mejor porque yo estuve aquí?
+
+Esa es la única métrica que importa cuando miras hacia atrás.`,
+    hashtags: ["#ImpactoSocial", "#Emprendimiento", "#Propósito", "#Liderazgo"],
+    tip: "Incluye una historia personal corta. Los posts con 'He conocido...' o 'Yo viví...' conectan emocionalmente y aumentan el alcance orgánico."
+  },
+  {
+    titulo: "La prueba silenciosa",
+    tema: "Semana 4 · Integridad sin testigos",
+    texto: `La verdadera integridad no es lo que haces cuando te observan.
+
+Es lo que haces cuando nadie está mirando.
+
+Cuando puedes tomar un atajo y nadie se va a enterar.
+Cuando puedes cobrar de más y el cliente no tiene cómo saberlo.
+Cuando puedes culpar a otro y salirte con la tuya.
+
+Esos momentos — esos pequeños instantes invisibles — son los que construyen (o destruyen) tu reputación real.
+
+Porque aunque nadie más lo vea, tú siempre lo sabes.
+
+Y eso forma quién eres.`,
+    hashtags: ["#Integridad", "#Valores", "#Carácter", "#LiderazgoConsciente"],
+    tip: "Los posts sobre integridad y valores personales generan muchos 'guardar' en LinkedIn. Asegúrate de que el tono sea reflexivo, no moralizante."
+  },
+  {
+    titulo: "El respeto que no se compra",
+    tema: "Semana 5 · Reputación real",
+    texto: `Hay respeto que se compra con poder.
+Y hay respeto que se gana con carácter.
+
+El primero desaparece el día que pierdes la posición.
+El segundo te acompaña toda la vida.
+
+He visto empresarios poderosos que al salir de sus cargos quedaron solos. Sin llamadas, sin visitas, sin lealtad real.
+
+Y he visto personas sencillas, sin grandes títulos, cuyo consejo todos buscan — porque siempre actuaron con honestidad.
+
+¿Qué tipo de respeto estás construyendo hoy?`,
+    hashtags: ["#Reputación", "#Liderazgo", "#Negocios", "#LegadoProfesional"],
+    tip: "Usa el contraste (dos columnas de ideas opuestas) para hacer el post más legible visualmente. Genera más tiempo de lectura y eso mejora el algoritmo."
+  },
+  {
+    titulo: "Cuando podías y no lo hiciste",
+    tema: "Semana 6 · Autocontrol como fortaleza",
+    texto: `El momento más revelador de un líder no es cuando actúa.
+
+Es cuando decide no actuar.
+
+Cuando alguien lo ofende y podría destruirlo — y elige el silencio.
+Cuando tiene información que podría usar para ganar — y prefiere no hacerlo.
+Cuando puede vengarse y decide seguir adelante.
+
+Eso no es debilidad. Es la forma más difícil de fuerza que existe.
+
+Cualquiera puede golpear cuando tiene el martillo.
+Pocos saben cuándo no hay que usarlo.`,
+    hashtags: ["#Autocontrol", "#Liderazgo", "#Madurez", "#InteligenicaEmocional"],
+    tip: "Frases cortas con salto de línea generan más impacto visual en el feed. Escribe como si cada línea fuera un golpe de martillo."
+  },
+  {
+    titulo: "Lo que dejas cuando te vas",
+    tema: "Semana 7 · Legado e impacto",
+    texto: `Un día te irás de tu empresa, de tu ciudad, de este mundo.
+
+Y la pregunta que quedará no será cuánto acumulaste.
+
+Será: ¿cómo te recuerdan los que estuvieron a tu lado?
+
+¿Con miedo? ¿Con indiferencia? ¿Con gratitud?
+
+El legado no se construye al final. Se construye en cada decisión pequeña.
+En cómo tratas al que no puede devolverte nada.
+En lo que haces cuando nadie te obliga a hacer lo correcto.
+
+Empieza hoy. Siempre es hoy.`,
+    hashtags: ["#Legado", "#Propósito", "#Liderazgo", "#VidaProfesional"],
+    tip: "Terminar con 'Empieza hoy' o un llamado directo genera más comentarios tipo 'Gracias, lo necesitaba'. Ese engagement positivo amplifica el alcance."
+  },
+  {
+    titulo: "El martillo y el vidrio: tu elección",
+    tema: "Semana 8 · Cierre de campaña",
+    texto: `8 semanas hablando del mismo principio desde ángulos distintos.
+
+Porque vale la pena repetirlo:
+
+El verdadero poder es aquel que no deberías usar mal contra nadie.
+
+No porque no puedas. Sino porque entiendes que destruir es fácil — y construir es lo que realmente cuesta.
+
+Gracias a quienes siguieron esta campaña. Gracias a quienes la compartieron.
+
+Y sobre todo: gracias a los que, teniendo el martillo en la mano, eligieron no usarlo para destruir.
+
+Esos son los líderes que necesitamos.`,
+    hashtags: ["#PoderDelMartillo", "#Liderazgo", "#Integridad", "#VibrasPositivasHM"],
+    tip: "El post de cierre es ideal para hacer un resumen en carrusel. Considera convertir los 8 principios en una imagen de carrusel para LinkedIn o Instagram."
+  }
+];
+
+let semanaActiva = 0;
+
+function renderSemanas() {
+  const cont = document.getElementById('semanas');
+  posts.forEach((p, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'semana-btn' + (i === 0 ? ' active' : '');
+    btn.textContent = `S${i+1}`;
+    btn.onclick = () => seleccionar(i);
+    cont.appendChild(btn);
+  });
+}
+
+function seleccionar(i) {
+  semanaActiva = i;
+  const p = posts[i];
+
+  // Actualizar botones
+  document.querySelectorAll('.semana-btn').forEach((b, j) => {
+    b.className = 'semana-btn' + (j === i ? ' active' : '');
+  });
+
+  // Animar salida/entrada
+  const card = document.getElementById('postCard');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'fadeIn 0.4s ease';
+
+  document.getElementById('weekNum').textContent = i + 1;
+  document.getElementById('postTitulo').textContent = p.titulo;
+  document.getElementById('postTema').textContent = p.tema;
+  document.getElementById('postTexto').textContent = p.texto;
+  document.getElementById('copiedMsg').style.display = 'none';
+
+  // Hashtags
+  const hc = document.getElementById('postHashtags');
+  hc.innerHTML = '';
+  p.hashtags.forEach(h => {
+    const span = document.createElement('span');
+    span.className = 'hashtag';
+    span.textContent = h;
+    hc.appendChild(span);
+  });
+
+  // Tip
+  document.getElementById('tipTexto').innerHTML = `<strong>💡 Tip semana ${i+1}:</strong> ${p.tip}`;
+
+  // Progreso
+  const pct = ((i + 1) / posts.length) * 100;
+  document.getElementById('progresoFill').style.width = pct + '%';
+  document.getElementById('progresoNum').textContent = `${i+1} / ${posts.length} semanas`;
+}
+
+function copiarPost() {
+  const p = posts[semanaActiva];
+  const texto = p.texto + '\n\n' + p.hashtags.join(' ');
+  navigator.clipboard.writeText(texto).then(() => {
+    const msg = document.getElementById('copiedMsg');
+    msg.style.display = 'block';
+    setTimeout(() => msg.style.display = 'none', 3000);
+  });
+}
+
+function abrirLinkedIn() {
+  window.open('https://www.linkedin.com/feed/', '_blank');
+}
+
+renderSemanas();
+seleccionar(0);
+</script>
+</body>
+</html>
